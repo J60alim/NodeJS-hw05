@@ -23,9 +23,9 @@ class RandomNumbersGenerator extends Readable
 
     private getNextRandom(): number
     {
-        const res: number = this.min + (this.min-this.max)*Math.random();
+        const res: number = this.min + (this.max-this.min)*Math.random();
 
-        return res;
+        return Math.round(res);
     }
 }
 
