@@ -1,30 +1,29 @@
 
-import { pipeline } from "stream/promises";
+import { pipeline } from "node:stream/promises";
 
 import RandomNumbersGenerator from "./RandomNumbersGenerator";
 import ResultProvider from "./ResultProvider";
 import UniqnessFilter from "./UniqnessFilter";
+import AmountLimiter from "./AmountLimiter";
+import handleError from "./handleError";
 
 //********************************************************************************************
-function main()
+async function main()
 {
     try
     {
-        pipeline(
-                    new RandomNumbersGenerator(10, 20),
-                    new UniqnessFilter(),
-                    new ResultProvider({objectMode: true})
-                )
-
-            .catch(
-                     // TODO
-                  )
+        await pipeline(
+                        new RandomNumbersGenerator(0, 99),
+                        new UniqnessFilter(),
+                        new AmountLimiter(97),
+                        new ResultProvider()
+                      )
     }
     catch (err)
     {
-        throw err;
+        handleError(err);
     }
 }
 
 //********************************************************************************************
-main();
+main().catch( (err) => handleError(err) );

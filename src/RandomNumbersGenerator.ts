@@ -12,6 +12,7 @@ class RandomNumbersGenerator extends Readable
                )
                 {
                     super({objectMode: true});
+                    this.on("end", () => console.log("g stop") )
                 }
 
     _read(): void

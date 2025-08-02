@@ -1,6 +1,8 @@
 
 import { Transform, TransformCallback } from "stream";
 
+import isNull from "./typeGuards";
+
 //********************************************************************************************
 class UniqnessFilter extends Transform
 {
@@ -11,13 +13,23 @@ class UniqnessFilter extends Transform
 
     _transform(chunk: any, encoding: BufferEncoding, callback: TransformCallback): void
     {
+        let pushAllowed = true;
+
         if ( !this.usedNumbers.has(chunk) )
         {
-            this.push(chunk);
+            pushAllowed = this.push(chunk);
             this.usedNumbers.add(chunk);
         }
 
-        callback();
+        if (!pushAllowed)
+        {
+            console.log("uniqness stream stopped");
+        }
+        else
+        {
+            console.log("uniqness stream working");
+            callback();
+        }
     }
 }
 
